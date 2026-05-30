@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Room {{ room_id }} Monitoring</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+
+<header class="top-bar">
+   <a href="/home" class="back-btn">← Back</a>
+
+  <h1>🔍 Room {{ room_id }} Monitoring</h1>
+
+</header>
+
+<div class="room-container container">
+
+    <!-- CAMERA -->
+    <div class="camera-section">
+        <h2>📷 Live Camera Feed</h2>
+        <img src="{{ url_for('video') }}" class="camera-feed">
+    </div>
+
+    <!-- HUMAN STATUS -->
+    <div class="status-section">
+        <h2>🧍 Human Security Status</h2>
+
+        <div id="status-box" class="status-box green">SAFE</div>
+
+        <ul class="status-list">
+            <li><b>Human Detected:</b> <span id="human">-</span></li>
+            <li><b>Person Type:</b> <span id="person">-</span></li>
+            <li><b>Entry Time:</b> <span id="time">-</span></li>
+            <li><b>Geofence:</b> <span id="geo">-</span></li>
+        </ul>
+    </div>
+
+    <!-- GAS STATUS -->
+    <div class="status-section">
+        <h2>🌫️ Gas / Smoke Monitor</h2>
+
+        <div id="gas-box" class="status-box green">SAFE</div>
+
+        <ul class="status-list">
+            <li><b>Sensor Reading:</b> <span id="gas-value">-</span></li>
+        </ul>
+    </div>
+
+</div>
+
+<footer class="footer">
+    Live Monitoring Enabled
+</footer>
+
+<script>
+function fetchStatus() {
+    fetch("/status")
+        .then(res => res.json())
+        .then(data => {
+
+            // Human
+            const box = document.getElementById("status-box");
+            box.innerText = data.heading;
+            box.className = "status-box " + data.color;
+
+            document.getElementById("human").innerText = data.human_detected;
+            document.getElementById("person").innerText = data.person_type;
+            document.getElementById("time").innerText = data.entry_time;
+            document.getElementById("geo").innerText = data.geofence_result;
+
+            // Gas
+            const gasBox = document.getElementById("gas-box");
+            gasBox.innerText = data.gas_heading;
+            gasBox.className = "status-box " + data.gas_color;
+
+            document.getElementById("gas-value").innerText = data.gas_value;
+        });
+}
+
+setInterval(fetchStatus, 1000);
+</script>
+
+</body>
+</html>

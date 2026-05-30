@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="top-bar">
+    <a href="/home" class="back-btn">← Back</a>
+    <h1>👤 Admin Panel</h1>
+</header>
+
+<div class="container">
+
+    <div class="status-section">
+        <h2>Admin Details</h2>
+        <p><b>Email:</b> {{ email }}</p>
+    </div>
+
+    <div class="room-grid">
+        <a href="/admin/person_logs" class="room-card">
+            <h2>👥 Person Logs</h2>
+            <p>View detected persons</p>
+        </a>
+
+        <a href="/admin/sensor_logs" class="room-card">
+            <h2>🌫️ Sensor Logs</h2>
+            <p>Gas & smoke history</p>
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

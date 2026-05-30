@@ -1,0 +1,9 @@
+flask
+opencv-python
+ultralytics
+facenet-pytorch
+torch
+torchvision
+numpy
+pillow
+requests

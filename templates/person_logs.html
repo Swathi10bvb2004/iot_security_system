@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Person Logs</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="top-bar">
+    <a href="/admin" class="back-btn">← Back</a>
+    <h1>👤 Person Logs</h1>
+</header>
+
+<div class="container">
+
+    <table class="log-table">
+        <thead>
+            <tr>
+                <th>Time</th>
+                <th>Person Type</th>
+                <th>Room</th>
+                <th>Snapshot</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% if logs %}
+            {% for log in logs %}
+            <tr>
+                <td>{{ log.time }}</td>
+                <td>{{ log.person }}</td>
+                <td>{{ log.room }}</td>
+                <td>
+                    {% if log.snapshot %}
+                        <img src="/logs/snapshots/{{ log.snapshot }}"
+                             alt="snapshot"
+                             class="log-image">
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="4" style="text-align:center;">No person logs available</td>
+            </tr>
+        {% endif %}
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>

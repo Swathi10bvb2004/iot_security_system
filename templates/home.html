@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Security Control Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="top-bar">
+    <h1>🛡 Smart Security Control Panel</h1>
+
+    <a href="/admin" class="admin-btn" title="Admin Panel">
+        👤 
+    </a>
+</header>
+
+<section class="room-grid container">
+
+    <a href="/room/1" class="room-card">
+        <h2>Office Area</h2>
+        <p>Normal Access</p>
+    </a>
+
+    <a href="/room/2" class="room-card">
+        <h2>Control Room</h2>
+        <p>Restricted Staff</p>
+    </a>
+
+    <a href="/room/3" class="room-card">
+        <h2>Server Room</h2>
+        <p>High Security</p>
+    </a>
+
+    <a href="/room/4" class="room-card">
+        <h2>Storage Area</h2>
+        <p>Limited Access</p>
+    </a>
+
+</section>
+
+<footer class="footer">
+    © Smart IoT Security System
+</footer>
+
+</body>
+</html>
