@@ -1,4 +1,4 @@
-# 🛡 Smart IoT Security System
+# Smart IoT Security System
 
 A multi-layered IoT-based security surveillance system combining **computer vision**, **gas detection**, **geofencing**, and **real-time email alerts** — all managed through a live web dashboard.
 
@@ -9,20 +9,20 @@ A multi-layered IoT-based security surveillance system combining **computer visi
 
 ---
 
-## ✨ Features
+## Features
 
-- 🎥 **Live Camera Monitoring** — Real-time MJPEG video feed via IP webcam
-- 🧍 **Person Detection** — YOLOv8 nano model detects human presence
-- 🔍 **Face Recognition** — FaceNet (InceptionResnetV1) identifies workers vs intruders
-- 🌫️ **Gas/Smoke Detection** — ESP32 + MQ-2 sensor with auto-calibration
-- 🚧 **Geofencing** — Room-based access control with time-window policies
-- 📧 **Email Alerts** — Gmail notifications with intruder snapshots (60s cooldown)
-- 📊 **Admin Dashboard** — View person logs and sensor history
-- 🎨 **Modern UI** — Glassmorphism dark theme with animated status indicators
+- **Live Camera Monitoring** — Real-time MJPEG video feed via IP webcam
+- **Person Detection** — YOLOv8 nano model detects human presence
+- **Face Recognition** — FaceNet (InceptionResnetV1) identifies workers vs intruders
+- **Gas/Smoke Detection** — ESP32 + MQ-2 sensor with auto-calibration
+- **Geofencing** — Room-based access control with time-window policies
+- **Email Alerts** — Gmail notifications with intruder snapshots (60s cooldown)
+- **Admin Dashboard** — View person logs and sensor history
+- **Modern UI** — Glassmorphism dark theme with animated status indicators
 
 ---
 
-## 🏗 Architecture
+## Architecture
 
 ```
 ┌──────────────┐     ┌──────────────┐
@@ -31,14 +31,14 @@ A multi-layered IoT-based security surveillance system combining **computer visi
 └──────────────┘     │   Backend    │     │  (Browser)   │
                      │              │     └─────────────┘
 ┌──────────────┐     │  • YOLOv8    │
-│  ESP32 +     │────▶│  • FaceNet   │────▶ 📧 Email Alerts
+│  ESP32 +     │────▶│  • FaceNet   │────▶ Email Alerts
 │  MQ-2 Sensor │     │  • Geofence  │
 └──────────────┘     └──────────────┘
 ```
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```
 iot_security_system/
@@ -67,7 +67,7 @@ iot_security_system/
 
 ---
 
-## 🚀 Setup
+## Setup
 
 ### Prerequisites
 - Python 3.8+
@@ -125,18 +125,18 @@ Open `http://localhost:5000` in your browser.
 
 ---
 
-## 🔐 Room Access Policies
+## Room Access Policies
 
 | Room | Name         | Allowed Hours   |
 |------|-------------|-----------------|
 | 1    | Office Area  | 9 AM – 6 PM    |
 | 2    | Control Room | 10 AM – 1 PM   |
-| 3    | Server Room  | 🚫 Always Restricted |
+| 3    | Server Room  | Always Restricted |
 | 4    | Storage Room | 8 AM – 8 PM    |
 
 ---
 
-## 🛠 Tech Stack
+## Tech Stack
 
 | Layer     | Technology                          |
 |-----------|-------------------------------------|
@@ -148,6 +148,6 @@ Open `http://localhost:5000` in your browser.
 
 ---
 
-## 📜 License
+## License
 
 This project is for educational purposes.
